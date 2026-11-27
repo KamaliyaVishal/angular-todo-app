@@ -9,7 +9,6 @@ import { dummyTasks } from './dummy-tasks';
   templateUrl: './tasks.html',
 })
 export class Tasks {
-
   @Input({required: true}) name!: string;
   @Input({required: true}) userId!: string;
   
@@ -17,6 +16,10 @@ export class Tasks {
 
   get selectedUserTasks() {
     return this.taskList.filter(task => task.userId === this.userId);
+  }
+
+  onTaskCompleted(taskId: string) {
+    this.taskList = this.taskList.filter(task => task.id !== taskId);
   }
 
 }

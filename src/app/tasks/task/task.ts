@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { type TaskModel } from './task.model';
 
 @Component({
@@ -8,7 +8,10 @@ import { type TaskModel } from './task.model';
   templateUrl: './task.html',
 })
 export class Task {
-
   @Input({required: true}) Task!: TaskModel;
+  @Output() completeTask = new EventEmitter<string>();
 
+  onCompleteTask() {
+    this.completeTask.emit(this.Task.id);
+  }
 }
