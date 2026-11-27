@@ -1,5 +1,5 @@
 <div>
-  <button (click)="selectdUser(this.user.id)">
+  <button [class.active]="selected" (click)="selectdUser(this.user.id)">
     
     <!-- Property binding for image source, used signal for reactive updates -->
     <img [src]="imagePath" [alt]="user.name" />

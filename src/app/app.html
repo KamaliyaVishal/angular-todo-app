@@ -4,7 +4,8 @@
     <ul id="users">
         @for (user of usersList; track user.id) {
         <li>
-            <app-user [user]="user" (selectUser)="onUserSelected($event)" />
+            <app-user [user]="user" [selected]="user.id === selectedUserID"
+                                    (selectUser)="onUserSelected($event)" />
         </li>
         }
     </ul>

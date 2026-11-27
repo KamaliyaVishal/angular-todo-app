@@ -12,14 +12,14 @@ import { Tasks } from './tasks/tasks';
 })
 export class App {
   usersList = DUMMY_USERS;
-  SelectedUserID?: string;
+  selectedUserID?: string;
 
   onUserSelected(userId: string) {
-    this.SelectedUserID = userId;
+    this.selectedUserID = userId;
   }
 
   get selectedUser() {
-    return this.usersList.find(user => user.id === this.SelectedUserID);
+    return this.usersList.find(user => user.id === this.selectedUserID);
   }
 
 }

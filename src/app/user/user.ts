@@ -10,7 +10,7 @@ import { type UserType } from './user.model';
 export class User {
 
   @Input({ required: true }) user!: UserType;
-
+  @Input({ required: true }) selected!: boolean;
   @Output() selectUser = new EventEmitter();
 
   // Using the new input decorator, alternative to @Input decorator
