@@ -1,16 +1,5 @@
 import { Component, computed, EventEmitter, Input, input, Output } from '@angular/core';
-
-// type UserType = {
-//   id: string;
-//   name: string;
-//   avatar: string;
-// };
-
-interface UserType {
-  id: string;
-  name: string;
-  avatar: string;
-}
+import { type UserType } from './user.model';
 
 @Component({
   imports: [],
