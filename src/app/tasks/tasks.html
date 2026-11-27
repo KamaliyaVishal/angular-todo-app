@@ -1,6 +1,6 @@
 
 @if (isNewTaskAdded) {
-    <app-add-task />
+    <app-add-task (cancel)="onCancelAddTask()"/>
 }
 
 <section id="tasks">

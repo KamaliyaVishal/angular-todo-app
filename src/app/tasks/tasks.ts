@@ -28,4 +28,8 @@ export class Tasks {
     this.isNewTaskAdded = true;
   }
 
+  onCancelAddTask() {
+    this.isNewTaskAdded = false;
+  }
+
 }
