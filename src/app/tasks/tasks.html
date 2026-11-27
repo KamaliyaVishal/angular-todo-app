@@ -1,8 +1,13 @@
+
+@if (isNewTaskAdded) {
+    <app-add-task />
+}
+
 <section id="tasks">
     <header>
         <h2>{{ name }}'s Tasks</h2>
         <menu>
-            <button>
+            <button (click)="onNewTaskAdd()">
                 Add Task
             </button>
         </menu>
