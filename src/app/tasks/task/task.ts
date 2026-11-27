@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { type TaskModel } from './task.model';
 import { Card } from '../../shared/card/card';
+import { DatePipe } from '@angular/common';
+
+import { type TaskModel } from './task.model';
 
 @Component({
-  imports: [Card],
+  imports: [Card, DatePipe],
   selector: 'app-task',
   styleUrl: './task.css',
   templateUrl: './task.html',

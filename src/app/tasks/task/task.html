@@ -1,7 +1,7 @@
 <app-card>
     <article>
         <h2>{{ Task.title }}</h2>
-        <time>{{ Task.dueDate }}</time>
+        <time>{{ Task.dueDate | date: 'fullDate'}}</time>
         <p>{{ Task.summary }}</p>
         <p class="actions">
             <button (click)="onCompleteTask()">Complete</button>
