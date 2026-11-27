@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 import { Task } from './task/task';
 import { dummyTasks } from './dummy-tasks';
 import { AddTask } from './add-task/add-task';
-import { AddNewTaskModel } from './task/task.model';
 import { TaskService } from './task-service';
 
 @Component({
@@ -17,16 +16,12 @@ export class Tasks {
 
   @Input({ required: true }) name!: string;
   @Input({ required: true }) userId!: string;
-  isNewTaskAdded = false;
 
+  isNewTaskAdded = false;
   taskList = dummyTasks;
 
   get selectedUserTasks() {
     return this.taskService.getUsserTasks(this.userId);
-  }
-
-  onTaskCompleted(taskId: string) {
-    this.taskService.removeTask(taskId);
   }
 
   onNewTaskAdd() {
