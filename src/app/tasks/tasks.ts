@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { Task } from './task/task';
 import { dummyTasks } from './dummy-tasks';
 import { AddTask } from './add-task/add-task';
+import { AddNewTaskModel } from './task/task.model';
 
 @Component({
   imports: [Task, AddTask],
@@ -29,6 +30,18 @@ export class Tasks {
   }
 
   onCancelAddTask() {
+    this.isNewTaskAdded = false;
+  }
+
+  onTaskAdded(newTask: AddNewTaskModel) {
+    const taskId = Math.random().toString(36).substring(2, 9);
+    this.taskList.unshift({
+      id: taskId,
+      userId: this.userId,
+      title: newTask.title,
+      summary: newTask.summary,
+      dueDate: newTask.dueDate
+    });
     this.isNewTaskAdded = false;
   }
 
