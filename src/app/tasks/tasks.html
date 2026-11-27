@@ -1,6 +1,6 @@
 
 @if (isNewTaskAdded) {
-    <app-add-task (cancel)="onCancelAddTask()" (taskAdded)="onTaskAdded($event)"/>
+    <app-add-task [userId]="userId" (close)="onCloseAddTask()"/>
 }
 
 <section id="tasks">

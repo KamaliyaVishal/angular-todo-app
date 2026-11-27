@@ -33,12 +33,8 @@ export class Tasks {
     this.isNewTaskAdded = true;
   }
 
-  onCancelAddTask() {
+  onCloseAddTask() {
     this.isNewTaskAdded = false;
-  }
-
-  onTaskAdded(newTask: AddNewTaskModel) {
-    this.taskService.addTask(newTask, this.userId);
   }
 
 }
