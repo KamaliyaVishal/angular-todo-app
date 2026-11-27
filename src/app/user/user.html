@@ -1,11 +1,11 @@
-<div>
+<app-card>
   <button [class.active]="selected" (click)="selectdUser(this.user.id)">
-    
+
     <!-- Property binding for image source, used signal for reactive updates -->
     <img [src]="imagePath" [alt]="user.name" />
 
     <!-- String interpolation for user name, used signal for reactive updates -->
     <span>{{ user.name }}</span>
- 
+
   </button>
-</div>
+</app-card>
