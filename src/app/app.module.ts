@@ -6,13 +6,13 @@ import { App } from './app';
 import { Tasks } from './tasks/tasks';
 import { User } from './user/user';
 import { Header } from './header/header';
-import { Card } from './shared/card/card';
 import { Task } from './tasks/task/task';
 import { AddTask } from './tasks/add-task/add-task';
+import { SharedModule } from './shared/shared.module';
 
 @NgModule({
-  declarations: [App, Header, User, Card, Tasks, Task, AddTask],
-  imports: [BrowserModule, FormsModule],
+  declarations: [App, Header, User, Tasks, Task, AddTask],
+  imports: [BrowserModule, FormsModule, SharedModule],
   providers: [],
   bootstrap: [App],
 })
