@@ -1,9 +1,9 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { NgForm } from '@angular/forms';
 import { TaskService } from '../task-service';
 
 @Component({
-  imports: [FormsModule],
+  standalone: false,
   selector: 'app-add-task',
   styleUrl: './add-task.css',
   templateUrl: './add-task.html',
