@@ -1,5 +1,5 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { TaskService } from '../task-service';
 
 @Component({
@@ -23,7 +23,11 @@ export class AddTask {
     this.close.emit();
   }
 
-  onSubmit() {
+  onSubmit(form: NgForm) {
+    if (!form.valid) {
+      return;
+    }
+
     this.taskService.addTask({
       title: this.title,
       summary: this.summary,
