@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-todo-deployment
+  labels:
+    app: angular-todo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: angular-todo
+  template:
+    metadata:
+      labels:
+        app: angular-todo
+    spec:
+      containers:
+        - name: angular-todo
+          image: vishalkamaliya/angular-todo-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: angular-todo-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: angular-todo
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
